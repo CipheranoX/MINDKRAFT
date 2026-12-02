@@ -19,17 +19,17 @@
 
         <!-- Start Screen -->
         <div id="start-screen">
-            <p class="subtitle">Test your knowledge across Tech, Entertainment, and Sports in rapid 10-question rounds.</p>
-            <button id="start-btn">Start Session →</button>
+            <p class="subtitle">10 rapid-fire questions per round. Pick a topic and see how high you score.</p>
+            <button id="start-btn">Start Round →</button>
         </div>
         
         <!-- Category Selection -->
         <div id="category-container" class="hide">
-            <p class="subtitle">Choose a domain to begin your round:</p>
+            <p class="subtitle">Pick your arena:</p>
             <div class="category-grid">
                 <button class="cat-card tech-btn" onclick="selectCategory('tech')">
                     <div class="cat-info">
-                        <span class="cat-tag">01 • COMPUTING & AI</span>
+                        <span class="cat-tag">01 • CODE & GADGETS</span>
                         <span class="cat-title">Tech</span>
                     </div>
                     <span class="cat-arrow">→</span>
@@ -37,7 +37,7 @@
 
                 <button class="cat-card entertainment-btn" onclick="selectCategory('entertainment')">
                     <div class="cat-info">
-                        <span class="cat-tag">02 • CINEMA & CULTURE</span>
+                        <span class="cat-tag">02 • MOVIES & POP CULTURE</span>
                         <span class="cat-title">Entertainment</span>
                     </div>
                     <span class="cat-arrow">→</span>
@@ -45,7 +45,7 @@
 
                 <button class="cat-card sports-btn" onclick="selectCategory('sports')">
                     <div class="cat-info">
-                        <span class="cat-tag">03 • GLOBAL & INDIAN ARENA</span>
+                        <span class="cat-tag">03 • CRICKET, FOOTBALL & MORE</span>
                         <span class="cat-title">Sports</span>
                     </div>
                     <span class="cat-arrow">→</span>
@@ -63,37 +63,42 @@
             </div>
         </div>
 
-        <!-- End-of-Round Analytics Summary -->
+        <!-- Distinct Quiz Scorecard & Timeline Summary -->
         <div id="summary-screen" class="hide">
-            <div class="ring-wrapper">
-                <svg class="progress-ring" width="144" height="144" viewBox="0 0 144 144">
-                    <circle class="ring-bg" cx="72" cy="72" r="60"></circle>
-                    <circle class="ring-fill" id="ringFill" cx="72" cy="72" r="60"></circle>
-                </svg>
-                <div class="ring-center">
-                    <span id="accuracyPercent" class="ring-percent">0%</span>
-                    <span class="ring-label">SCORE</span>
+            <div class="score-hero">
+                <div class="score-left">
+                    <span class="score-kicker" id="rankBadge">TRIVIA ACE</span>
+                    <div class="score-fraction">
+                        <span id="scoreBig">0</span><span class="score-denom" id="scoreTotal">/ 10</span>
+                    </div>
+                </div>
+                <div class="points-pill">
+                    <span class="points-num" id="pointsEarned">+0</span>
+                    <span class="points-label">PTS</span>
                 </div>
             </div>
 
-            <div class="rank-pill" id="rankBadge">TRIVIA PRO</div>
-
-            <div class="stats-grid">
-                <div class="stat-box">
-                    <span class="stat-value solved" id="statCorrect">0</span>
-                    <span class="stat-name">CORRECT</span>
+            <!-- Horizontal Segmented Split Bar -->
+            <div class="split-bar-wrapper">
+                <div class="split-bar">
+                    <div class="bar-seg seg-correct" id="barCorrect" style="width: 0%"></div>
+                    <div class="bar-seg seg-wrong" id="barWrong" style="width: 0%"></div>
+                    <div class="bar-seg seg-skipped" id="barSkipped" style="width: 0%"></div>
                 </div>
-                <div class="stat-box">
-                    <span class="stat-value missed" id="statWrong">0</span>
-                    <span class="stat-name">WRONG</span>
-                </div>
-                <div class="stat-box">
-                    <span class="stat-value skipped" id="statSkipped">0</span>
-                    <span class="stat-name">SKIPPED</span>
+                <div class="split-legend">
+                    <span><i class="dot dot-correct"></i><b id="statCorrect">0</b> Correct</span>
+                    <span><i class="dot dot-wrong"></i><b id="statWrong">0</b> Wrong</span>
+                    <span><i class="dot dot-skipped"></i><b id="statSkipped">0</b> Skipped</span>
                 </div>
             </div>
 
-            <button id="play-again-btn" onclick="goHome()">Choose Another Category →</button>
+            <!-- 10-Question Answer Timeline -->
+            <div class="timeline-box">
+                <span class="timeline-title">ROUND BREAKDOWN</span>
+                <div class="timeline-dots" id="timelineDots"></div>
+            </div>
+
+            <button id="play-again-btn" onclick="goHome()">Play Another Category →</button>
         </div>
     </div>
 

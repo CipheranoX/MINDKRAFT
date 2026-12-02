@@ -1,14 +1,19 @@
 const startButton = document.getElementById('start-btn');
+const startScreen = document.getElementById('start-screen');
 const categoryContainer = document.getElementById('category-container');
 const questionContainer = document.getElementById('question-container');
+const summaryScreen = document.getElementById('summary-screen');
 const questionElement = document.getElementById('question');
 const answerButtonsElement = document.getElementById('answer-buttons');
 const skipButton = document.getElementById('skip-btn');
 const homeButton = document.getElementById('home-btn');
+const categoryBadge = document.getElementById('categoryBadge');
+const progressCounter = document.getElementById('progress-counter');
 
 let shuffledQuestions = [];
 let currentQuestionIndex = 0;
 let currentCategory = '';
+let outcomes = [];
 
 startButton.addEventListener('click', startGame);
 skipButton.addEventListener('click', skipQuestion);
@@ -23,7 +28,6 @@ function shuffleArray(array) {
     return copy;
 }
 
-// Tracks seen questions per category in localStorage so players on Vercel don't get repeats
 function getCategoryQuestions(category, roundSize = 10) {
     const storageKey = `mindkraft_seen_quiz_${category}`;
     let seenIndices = JSON.parse(localStorage.getItem(storageKey)) || [];
@@ -33,13 +37,11 @@ function getCategoryQuestions(category, roundSize = 10) {
         .map((q, index) => ({ ...q, originalIndex: index }))
         .filter(q => !seenIndices.includes(q.originalIndex));
 
-    // Reset memory for this category once all 30 questions have been played
     if (available.length < roundSize) {
         seenIndices = [];
         available = categoryPool.map((q, index) => ({ ...q, originalIndex: index }));
     }
 
-    // Pick 'roundSize' (10) fresh questions per round so every playthrough feels different
     return shuffleArray(available).slice(0, roundSize);
 }
 
@@ -53,18 +55,20 @@ function markQuestionAsSeen(category, originalIndex) {
 }
 
 function startGame() {
-    startButton.classList.add('hide');
+    startScreen.classList.add('hide');
     categoryContainer.classList.remove('hide');
+    progressCounter.innerText = 'PICK ARENA';
 }
 
 function selectCategory(category) {
     currentCategory = category;
     categoryContainer.classList.add('hide');
+    summaryScreen.classList.add('hide');
     questionContainer.classList.remove('hide');
-    skipButton.classList.remove('hide');
-    homeButton.classList.remove('hide');
 
+    categoryBadge.innerText = `TRIVIA • ${category.toUpperCase()}`;
     shuffledQuestions = getCategoryQuestions(category, 10);
+    outcomes = new Array(shuffledQuestions.length).fill('skipped');
     currentQuestionIndex = 0;
     setNextQuestion();
 }
@@ -73,12 +77,16 @@ function setNextQuestion() {
     resetState();
     const currentQ = shuffledQuestions[currentQuestionIndex];
     markQuestionAsSeen(currentCategory, currentQ.originalIndex);
+
+    const num = String(currentQuestionIndex + 1).padStart(2, '0');
+    const total = String(shuffledQuestions.length).padStart(2, '0');
+    progressCounter.innerText = `${num} / ${total}`;
+
     showQuestion(currentQ);
 }
 
 function showQuestion(question) {
     questionElement.innerText = question.question;
-    // Also shuffle the 4 answer choices each time
     const shuffledAnswers = shuffleArray(question.answers);
     shuffledAnswers.forEach(answer => {
         const button = document.createElement('button');
@@ -100,29 +108,30 @@ function resetState() {
 
 function selectAnswer(e) {
     const selectedButton = e.target;
-    const correct = selectedButton.dataset.correct;
-    setStatusClass(selectedButton, correct);
+    const isCorrect = Boolean(selectedButton.dataset.correct);
+    outcomes[currentQuestionIndex] = isCorrect ? 'correct' : 'wrong';
+
+    setStatusClass(selectedButton, isCorrect);
     Array.from(answerButtonsElement.children).forEach(button => {
-        button.disabled = true; // Prevent double-clicking during the 1.2s pause
-        setStatusClass(button, button.dataset.correct);
+        button.disabled = true;
+        setStatusClass(button, Boolean(button.dataset.correct));
         if (button !== selectedButton && !button.dataset.correct) {
-            button.classList.add('hide');
+            button.style.opacity = '0.45';
         }
     });
-    if (shuffledQuestions.length > currentQuestionIndex + 1) {
-        setTimeout(() => {
+
+    setTimeout(() => {
+        if (shuffledQuestions.length > currentQuestionIndex + 1) {
             currentQuestionIndex++;
             setNextQuestion();
-        }, 1200);
-    } else {
-        setTimeout(() => {
-            goHome();
-        }, 1200);
-    }
+        } else {
+            showSummary();
+        }
+    }, 1050);
 }
 
 function setStatusClass(element, correct) {
-    clearStatusClass(element);
+    element.classList.remove('correct', 'wrong');
     if (correct) {
         element.classList.add('correct');
     } else {
@@ -130,25 +139,91 @@ function setStatusClass(element, correct) {
     }
 }
 
-function clearStatusClass(element) {
-    element.classList.remove('correct');
-    element.classList.remove('wrong');
-}
-
 function skipQuestion() {
+    outcomes[currentQuestionIndex] = 'skipped';
     if (shuffledQuestions.length > currentQuestionIndex + 1) {
         currentQuestionIndex++;
         setNextQuestion();
     } else {
-        goHome();
+        showSummary();
     }
 }
 
 function goHome() {
     questionContainer.classList.add('hide');
+    summaryScreen.classList.add('hide');
+    startScreen.classList.add('hide');
     categoryContainer.classList.remove('hide');
-    skipButton.classList.add('hide');
-    homeButton.classList.add('hide');
+    categoryBadge.innerText = 'MINDKRAFT • TRIVIA';
+    progressCounter.innerText = 'PICK ARENA';
+}
+
+function showSummary() {
+    questionContainer.classList.add('hide');
+    summaryScreen.classList.remove('hide');
+    progressCounter.innerText = 'SCORECARD';
+
+    const correctCount = outcomes.filter(o => o === 'correct').length;
+    const wrongCount = outcomes.filter(o => o === 'wrong').length;
+    const skippedCount = outcomes.filter(o => o === 'skipped').length;
+    const total = shuffledQuestions.length;
+    const accuracy = Math.round((correctCount / total) * 100);
+
+    document.getElementById('scoreBig').innerText = correctCount;
+    document.getElementById('scoreTotal').innerText = `/ ${total}`;
+    document.getElementById('pointsEarned').innerText = `+${correctCount * 100}`;
+    document.getElementById('statCorrect').innerText = correctCount;
+    document.getElementById('statWrong').innerText = wrongCount;
+    document.getElementById('statSkipped').innerText = skippedCount;
+
+    // Dynamic rank label & accent color
+    const rankBadge = document.getElementById('rankBadge');
+    const pointsNum = document.getElementById('pointsEarned');
+    const pointsPill = document.querySelector('.points-pill');
+    let accent = '#38bdf8';
+    let rankText = 'SOLID RUN';
+
+    if (accuracy >= 80) {
+        accent = '#34d399';
+        rankText = 'TRIVIA ACE';
+    } else if (accuracy >= 50) {
+        accent = '#38bdf8';
+        rankText = 'SOLID RUN';
+    } else {
+        accent = '#fbbf24';
+        rankText = 'WARMING UP';
+    }
+
+    rankBadge.innerText = rankText;
+    rankBadge.style.color = accent;
+    pointsNum.style.color = accent;
+    pointsPill.style.borderColor = `${accent}40`;
+    pointsPill.style.background = `${accent}1A`;
+
+    // Animate segmented horizontal bar
+    const barCorrect = document.getElementById('barCorrect');
+    const barWrong = document.getElementById('barWrong');
+    const barSkipped = document.getElementById('barSkipped');
+    barCorrect.style.width = '0%';
+    barWrong.style.width = '0%';
+    barSkipped.style.width = '0%';
+
+    requestAnimationFrame(() => {
+        barCorrect.style.width = `${(correctCount / total) * 100}%`;
+        barWrong.style.width = `${(wrongCount / total) * 100}%`;
+        barSkipped.style.width = `${(skippedCount / total) * 100}%`;
+    });
+
+    // Render Q1 - Q10 timeline nodes
+    const timelineEl = document.getElementById('timelineDots');
+    timelineEl.innerHTML = '';
+    outcomes.forEach((status, idx) => {
+        const node = document.createElement('div');
+        node.className = `q-node ${status}`;
+        node.innerText = idx + 1;
+        node.title = `Question ${idx + 1}: ${status.toUpperCase()}`;
+        timelineEl.appendChild(node);
+    });
 }
 
 const questions = {
