@@ -1,0 +1,229 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #08090c;
+    color: #f4f4f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px;
+    overflow-x: hidden;
+}
+
+/* Background Video & Dark Atmospheric Overlay */
+.fullscreen-video {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    z-index: -10;
+    object-fit: cover;
+}
+
+.bg-overlay {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, rgba(8, 9, 12, 0.72) 0%, rgba(8, 9, 12, 0.92) 100%);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: -9;
+}
+
+/* Main Wrapper */
+.container {
+    width: 100%;
+    max-width: 1080px;
+    text-align: center;
+}
+
+/* Header Section */
+.hero-header {
+    margin-bottom: 44px;
+}
+
+.hub-badge {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.74rem;
+    letter-spacing: 2px;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 5px 14px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: 3px;
+    color: #ffffff;
+    margin-bottom: 10px;
+    text-shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+}
+
+.hero-subtitle {
+    font-size: 1rem;
+    color: #94a3b8;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.5;
+}
+
+/* 3-Column Bento Grid */
+.game-links {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* Individual Game Card */
+.game-link {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: left;
+    padding: 28px;
+    background: rgba(17, 19, 25, 0.82);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    text-decoration: none;
+    color: #f4f4f5;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    cursor: pointer;
+}
+
+.game-link:hover {
+    transform: translateY(-6px);
+    background: rgba(23, 26, 35, 0.92);
+}
+
+/* Card Top Row */
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.game-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 1.4px;
+    color: #64748b;
+}
+
+.icon-box {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #cbd5e1;
+    transition: all 0.25s ease;
+}
+
+/* Card Body */
+.card-body {
+    margin-bottom: 28px;
+}
+
+.card-body h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+}
+
+.card-body p {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #94a3b8;
+}
+
+/* Card Footer */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.meta-info {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    color: #64748b;
+}
+
+.play-cta {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #e2e8f0;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.game-link:hover .play-cta {
+    transform: translateX(4px);
+}
+
+/* Per-Card Subtle Hover Accents */
+.card-hangman:hover {
+    border-color: rgba(52, 211, 153, 0.45);
+    box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.85), 0 0 28px rgba(52, 211, 153, 0.14);
+}
+.card-hangman:hover .icon-box,
+.card-hangman:hover .play-cta {
+    color: #34d399;
+    border-color: rgba(52, 211, 153, 0.35);
+}
+
+.card-quiz:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.85), 0 0 28px rgba(56, 189, 248, 0.14);
+}
+.card-quiz:hover .icon-box,
+.card-quiz:hover .play-cta {
+    color: #38bdf8;
+    border-color: rgba(56, 189, 248, 0.35);
+}
+
+.card-riddle:hover {
+    border-color: rgba(167, 139, 250, 0.45);
+    box-shadow: 0 22px 45px -12px rgba(0, 0, 0, 0.85), 0 0 28px rgba(167, 139, 250, 0.14);
+}
+.card-riddle:hover .icon-box,
+.card-riddle:hover .play-cta {
+    color: #a78bfa;
+    border-color: rgba(167, 139, 250, 0.35);
+}
+
+/* Responsive Stacking on Smaller Screens */
+@media (max-width: 860px) {
+    .game-links {
+        grid-template-columns: 1fr;
+        max-width: 460px;
+        margin: 0 auto;
+    }
+}

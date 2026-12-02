@@ -1,0 +1,240 @@
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: url("https://res.cloudinary.com/dshmwg7vw/image/upload/v1550486966/OCCNFD0.jpg");
+  background-size: contain;
+  background-repeat: repeat;
+  font-family: "Permanent Marker", cursive;
+  position: relative;
+  overflow-x: hidden;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 10px 16px;
+  box-sizing: border-box;
+}
+
+.wrapper,
+.button-wrapper {
+  text-align: center;
+  margin: 6px 0;
+}
+
+.outside-wrapper {
+  margin-bottom: 8px;
+  text-align: center;
+}
+
+.outside-wrapper:nth-child(2) {
+  width: 100%;
+  margin-top: 4px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  max-height: 190px;
+}
+
+.outside-wrapper:nth-child(3) {
+  width: 100%;
+}
+
+.hidden {
+  display: none;
+}
+
+#statusMessage {
+  margin: 4px 0 8px 0;
+  padding: 4px 10px;
+  box-sizing: border-box;
+  text-align: center;
+  font-size: 1.8rem;
+}
+
+svg {
+  transform: rotate(-1deg);
+  max-height: 175px;
+  width: auto;
+}
+
+.lives {
+  width: 34px;
+  height: auto;
+}
+
+.hiddenLife {
+  display: inline-block;
+  animation: lifeAway 0.6s forwards;
+}
+
+@keyframes lifeAway {
+  0% {
+    opacity: 1;
+  }
+
+  10% {
+    transform: scale(1.5) rotate(0deg);
+  }
+
+  50% {
+    transform: scale(0.5) rotate(720deg);
+  }
+
+  100% {
+    transform: scale(0) rotate(720deg);
+    opacity: 0;
+    display: none;
+  }
+}
+
+#categoryName {
+  font-size: 18px;
+  margin: 0 5px 4px 5px;
+}
+
+#warningText {
+  color: rgb(239, 83, 80);
+}
+
+.warning {
+  height: 18px;
+}
+
+#guessWrapper p {
+  font-size: 32px;
+  display: inline-block;
+  letter-spacing: 6px;
+  margin: 6px 0 10px 0;
+  color: green;
+}
+
+.inside-wrapper {
+  text-align: center;
+}
+
+.inside-wrapper:first-child {
+  width: 190px;
+}
+
+.inside-wrapper:last-child {
+  width: 340px;
+  padding-right: 16px;
+  box-sizing: border-box;
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 150px;
+}
+
+.inside-wrapper div:last-child {
+  margin-top: auto;
+}
+
+#wrongLetters {
+  text-align: right;
+  margin: 6px 0;
+}
+
+#wrongLetters span {
+  text-align: right;
+  color: rgb(239, 83, 80);
+  letter-spacing: 4px;
+}
+
+@media (max-width: 470px) {
+  #statusMessage {
+    font-size: 1.4rem;
+  }
+
+  #categoryName {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .lives {
+    width: 24px;
+    height: auto;
+  }
+
+  #guessWrapper p {
+    font-size: 20px;
+    letter-spacing: 3px;
+  }
+
+  .inside-wrapper:first-child {
+    width: 140px;
+  }
+
+  .inside-wrapper:last-child {
+    width: 200px;
+  }
+}
+
+input {
+  border-radius: 7px;
+  border: 1px solid gray;
+  text-align: center;
+  transition: 0.2s linear;
+}
+
+input:focus {
+  outline: none;
+  border: 1px solid green;
+}
+
+button {
+  transition: 0.2s linear;
+  outline: none;
+  border-style: none;
+  background-color: darkgray;
+  color: black;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+button:hover,
+button:focus {
+  background-color: green;
+  outline: none;
+  color: white;
+}
+
+input,
+button {
+  padding: 6px 12px;
+  box-sizing: border-box;
+  letter-spacing: 2px;
+}
+
+.main-menu-btn {
+  position: fixed;
+  top: 18px;
+  left: 18px;
+  padding: 10px 16px;
+  background-color: rgba(30, 30, 30, 0.85);
+  color: #ffffff;
+  text-decoration: none;
+  font-family: Arial, sans-serif;
+  font-size: 14px;
+  font-weight: bold;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  z-index: 1000;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.main-menu-btn:hover {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  transform: translateY(-2px);
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riddle — MindKraft</title>
+    <link rel="stylesheet" href="style3.css">
+</head>
+<body>
+    <a href="index.html" class="main-menu-btn">← Main Page</a>
+
+    <div class="game-container">
+        <div class="card-header">
+            <span class="badge">MINDKRAFT • RIDDLES</span>
+            <span id="progress-counter" class="counter">SELECT LENGTH</span>
+        </div>
+
+        <h1>Riddle</h1>
+
+        <!-- Start Screen with Session Length Selector -->
+        <div id="start-screen">
+            <p class="subtitle">Choose how many riddles you want to tackle in this session:</p>
+            
+            <div class="session-selector" id="sessionSelector">
+                <button type="button" class="length-pill active" onclick="setSessionLength(13, this)">13</button>
+                <button type="button" class="length-pill" onclick="setSessionLength(23, this)">23</button>
+                <button type="button" class="length-pill" onclick="setSessionLength(33, this)">33</button>
+                <button type="button" class="length-pill" onclick="setSessionLength(43, this)">43</button>
+            </div>
+
+            <button id="startButton" onclick="startGame()">Begin Session (13) →</button>
+        </div>
+        
+        <!-- Active Riddle Area -->
+        <div id="riddle-container" style="display: none;">
+            <div id="riddle"></div>
+            <div id="hint" style="display: none;"></div>
+
+            <div class="input-group" id="inputGroup">
+                <input type="text" id="answer" placeholder="Type your answer..." autocomplete="off">
+                <button id="submitButton" onclick="checkAnswer()">Submit</button>
+            </div>
+
+            <div id="feedback"></div>
+
+            <button id="nextButton" style="display: none;" onclick="playAgain()">Next Riddle →</button>
+
+            <div class="secondary-actions" id="secondaryActions">
+                <button id="prevButton" onclick="goToPreviousRiddle()">← Prev</button>
+                <button id="hintButton" onclick="showHintFunction()">💡 Hint</button>
+                <button id="skipButton" onclick="skipRiddle()">Skip →</button>
+            </div>
+        </div>
+
+        <!-- Visual End-of-Session Analytics Dashboard -->
+        <div id="summary-screen" style="display: none;">
+            <div class="ring-wrapper">
+                <svg class="progress-ring" width="148" height="148" viewBox="0 0 148 148">
+                    <circle class="ring-bg" cx="74" cy="74" r="62"></circle>
+                    <circle class="ring-fill" id="ringFill" cx="74" cy="74" r="62"></circle>
+                </svg>
+                <div class="ring-center">
+                    <span id="accuracyPercent" class="ring-percent">0%</span>
+                    <span class="ring-label">ACCURACY</span>
+                </div>
+            </div>
+
+            <div class="rank-pill" id="rankBadge">SHARP MIND</div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-value solved" id="statSolved">0</span>
+                    <span class="stat-name">SOLVED</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value missed" id="statMissed">0</span>
+                    <span class="stat-name">MISSED</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value skipped" id="statSkipped">0</span>
+                    <span class="stat-name">SKIPPED</span>
+                </div>
+            </div>
+
+            <button id="restartButton" onclick="resetToMenu()">Start Another Session →</button>
+        </div>
+    </div>
+
+    <script src="script3.js"></script>
+</body>
+</html>

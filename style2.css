@@ -1,0 +1,397 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: #08090c;
+    background-image: 
+        radial-gradient(ellipse 80% 50% at 50% -20%, rgba(56, 189, 248, 0.14), transparent),
+        radial-gradient(circle at 15% 85%, rgba(120, 119, 198, 0.08), transparent);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    color: #f4f4f5;
+}
+
+.hide {
+    display: none !important;
+}
+
+/* Main Card */
+.container {
+    width: 100%;
+    max-width: 560px;
+    padding: 32px 36px;
+    border-radius: 20px;
+    background: #111319;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.85), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    text-align: left;
+}
+
+/* Header Metadata */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.badge {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.counter {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+h1 {
+    font-size: 1.85rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+    margin-bottom: 14px;
+}
+
+.subtitle {
+    font-size: 0.96rem;
+    line-height: 1.6;
+    color: #94a3b8;
+    margin-bottom: 22px;
+}
+
+/* Primary Buttons */
+#start-btn,
+#play-again-btn {
+    width: 100%;
+    padding: 14px 24px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: #090a0f;
+    background: #f8fafc;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+#start-btn:hover,
+#play-again-btn:hover {
+    background: #e2e8f0;
+    transform: translateY(-1px);
+}
+
+/* Category Cards Stack */
+.category-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.cat-card {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 16px 20px;
+    background: #171a23;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 14px;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+
+.cat-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.cat-tag {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 1.2px;
+    color: #64748b;
+}
+
+.cat-title {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #f8fafc;
+}
+
+.cat-arrow {
+    font-size: 1.1rem;
+    color: #64748b;
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.cat-card:hover {
+    transform: translateX(4px);
+    background: #1c202b;
+}
+
+.cat-card:hover .cat-arrow {
+    transform: translateX(3px);
+}
+
+.tech-btn:hover {
+    border-color: rgba(56, 189, 248, 0.45);
+}
+.tech-btn:hover .cat-arrow {
+    color: #38bdf8;
+}
+
+.entertainment-btn:hover {
+    border-color: rgba(168, 85, 247, 0.45);
+}
+.entertainment-btn:hover .cat-arrow {
+    color: #a855f7;
+}
+
+.sports-btn:hover {
+    border-color: rgba(52, 211, 153, 0.45);
+}
+.sports-btn:hover .cat-arrow {
+    color: #34d399;
+}
+
+/* Question Box */
+.question {
+    font-size: 1.12rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #f1f5f9;
+    padding: 18px 20px;
+    margin-bottom: 16px;
+    background: #171a23;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 14px;
+}
+
+/* Answer Option Buttons */
+.answer-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.answer-buttons .btn {
+    width: 100%;
+    padding: 13px 18px;
+    text-align: left;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #e2e8f0;
+    background: #171a23;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.answer-buttons .btn:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+}
+
+.answer-buttons .btn.correct {
+    background: rgba(52, 211, 153, 0.15) !important;
+    border-color: #34d399 !important;
+    color: #34d399 !important;
+    font-weight: 600;
+}
+
+.answer-buttons .btn.wrong {
+    background: rgba(248, 113, 113, 0.15) !important;
+    border-color: #f87171 !important;
+    color: #f87171 !important;
+}
+
+/* Bottom Controls */
+.quiz-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.ctrl-btn {
+    padding: 10px 14px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #94a3b8;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.18s ease;
+}
+
+.ctrl-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* End-of-Round Circular Score Ring */
+#summary-screen {
+    text-align: center;
+    padding-top: 6px;
+}
+
+.ring-wrapper {
+    position: relative;
+    width: 144px;
+    height: 144px;
+    margin: 0 auto 14px auto;
+}
+
+.progress-ring {
+    transform: rotate(-90deg);
+}
+
+.ring-bg {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.07);
+    stroke-width: 10;
+}
+
+.ring-fill {
+    fill: none;
+    stroke: #38bdf8;
+    stroke-width: 10;
+    stroke-linecap: round;
+    stroke-dasharray: 376.99;
+    stroke-dashoffset: 376.99;
+    transition: stroke-dashoffset 1s cubic-bezier(0.22, 1, 0.36, 1), stroke 0.4s ease;
+}
+
+.ring-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.ring-percent {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.7rem;
+    font-weight: 700;
+    color: #ffffff;
+    line-height: 1.1;
+}
+
+.ring-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 1.4px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+.rank-pill {
+    display: inline-block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    margin-bottom: 20px;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.stat-box {
+    background: #171a23;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 12px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.stat-value {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.35rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.stat-value.solved {
+    color: #34d399;
+}
+
+.stat-value.missed {
+    color: #f87171;
+}
+
+.stat-value.skipped {
+    color: #fbbf24;
+}
+
+.stat-name {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    color: #64748b;
+    margin-top: 4px;
+}
+
+/* Top-Left Main Page Button */
+.main-menu-btn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 9px 15px;
+    background: #111319;
+    color: #94a3b8;
+    text-decoration: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 500;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 10px;
+    z-index: 1000;
+    transition: all 0.2s ease;
+}
+
+.main-menu-btn:hover {
+    color: #ffffff;
+    border-color: rgba(255, 255, 255, 0.22);
+    background: #171a23;
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz — MindKraft</title>
+    <link rel="stylesheet" href="style2.css">
+</head>
+<body>
+    <a href="index.html" class="main-menu-btn">← Main Page</a>
+
+    <div class="container">
+        <div class="card-header">
+            <span class="badge" id="categoryBadge">MINDKRAFT • TRIVIA</span>
+            <span id="progress-counter" class="counter">READY</span>
+        </div>
+
+        <h1>Quiz</h1>
+
+        <!-- Start Screen -->
+        <div id="start-screen">
+            <p class="subtitle">Test your knowledge across Tech, Entertainment, and Sports in rapid 10-question rounds.</p>
+            <button id="start-btn">Start Session →</button>
+        </div>
+        
+        <!-- Category Selection -->
+        <div id="category-container" class="hide">
+            <p class="subtitle">Choose a domain to begin your round:</p>
+            <div class="category-grid">
+                <button class="cat-card tech-btn" onclick="selectCategory('tech')">
+                    <div class="cat-info">
+                        <span class="cat-tag">01 • COMPUTING & AI</span>
+                        <span class="cat-title">Tech</span>
+                    </div>
+                    <span class="cat-arrow">→</span>
+                </button>
+
+                <button class="cat-card entertainment-btn" onclick="selectCategory('entertainment')">
+                    <div class="cat-info">
+                        <span class="cat-tag">02 • CINEMA & CULTURE</span>
+                        <span class="cat-title">Entertainment</span>
+                    </div>
+                    <span class="cat-arrow">→</span>
+                </button>
+
+                <button class="cat-card sports-btn" onclick="selectCategory('sports')">
+                    <div class="cat-info">
+                        <span class="cat-tag">03 • GLOBAL & INDIAN ARENA</span>
+                        <span class="cat-title">Sports</span>
+                    </div>
+                    <span class="cat-arrow">→</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Active Question Area -->
+        <div id="question-container" class="hide">
+            <div id="question" class="question"></div>
+            <div id="answer-buttons" class="answer-buttons"></div>
+            <div class="quiz-controls">
+                <button id="home-btn" class="ctrl-btn">← Categories</button>
+                <button id="skip-btn" class="ctrl-btn">Skip →</button>
+            </div>
+        </div>
+
+        <!-- End-of-Round Analytics Summary -->
+        <div id="summary-screen" class="hide">
+            <div class="ring-wrapper">
+                <svg class="progress-ring" width="144" height="144" viewBox="0 0 144 144">
+                    <circle class="ring-bg" cx="72" cy="72" r="60"></circle>
+                    <circle class="ring-fill" id="ringFill" cx="72" cy="72" r="60"></circle>
+                </svg>
+                <div class="ring-center">
+                    <span id="accuracyPercent" class="ring-percent">0%</span>
+                    <span class="ring-label">SCORE</span>
+                </div>
+            </div>
+
+            <div class="rank-pill" id="rankBadge">TRIVIA PRO</div>
+
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <span class="stat-value solved" id="statCorrect">0</span>
+                    <span class="stat-name">CORRECT</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value missed" id="statWrong">0</span>
+                    <span class="stat-name">WRONG</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-value skipped" id="statSkipped">0</span>
+                    <span class="stat-name">SKIPPED</span>
+                </div>
+            </div>
+
+            <button id="play-again-btn" onclick="goHome()">Choose Another Category →</button>
+        </div>
+    </div>
+
+    <script src="script2.js"></script>
+</body>
+</html>

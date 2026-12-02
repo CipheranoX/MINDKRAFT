@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MindKraft — Brain Games</title>
+    <link rel="stylesheet" href="website1.css">
+</head>
+<body>
+    <video class="fullscreen-video" id="myVideo" autoplay muted loop playsinline>
+        <source src="background.mp4" type="video/mp4">
+    </video>
+    <div class="bg-overlay"></div>
+
+    <main class="container">
+        <header class="hero-header">
+            <span class="hub-badge">MINDKRAFT • ARCADE</span>
+            <h1>MINDKRAFT</h1>
+            <p class="hero-subtitle">Sharpen your wit across wordplay, rapid trivia, and lateral logic.</p>
+        </header>
+
+        <div class="game-links">
+            <!-- HangMan Card -->
+            <a href="Hangman1.html" class="game-link card-hangman">
+                <div class="card-top">
+                    <span class="game-tag">01 • WORDPLAY</span>
+                    <div class="icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 20h16"/><path d="M6 20V4h9v4"/><circle cx="15" cy="10" r="2"/><path d="M15 12v4"/><path d="M13 14h4"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h2>HangMan</h2>
+                    <p>Decode hidden words letter by letter before your six lives run out.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="meta-info">64 Words</span>
+                    <span class="play-cta">Play →</span>
+                </div>
+            </a>
+
+            <!-- Quiz Card -->
+            <a href="quiz1.html" class="game-link card-quiz">
+                <div class="card-top">
+                    <span class="game-tag">02 • TRIVIA</span>
+                    <div class="icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h2>Quiz</h2>
+                    <p>Test your instincts across Tech, Entertainment, and Sports rounds.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="meta-info">3 Categories</span>
+                    <span class="play-cta">Play →</span>
+                </div>
+            </a>
+
+            <!-- Riddle Card -->
+            <a href="riddle1.html" class="game-link card-riddle">
+                <div class="card-top">
+                    <span class="game-tag">03 • LOGIC</span>
+                    <div class="icon-box">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="12" r="10"/><line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <h2>Riddle</h2>
+                    <p>Lateral brainteasers with custom session lengths and live accuracy tracking.</p>
+                </div>
+                <div class="card-footer">
+                    <span class="meta-info">43 Riddles</span>
+                    <span class="play-cta">Play →</span>
+                </div>
+            </a>
+        </div>
+    </main>
+
+    <script src="website2.js"></script>
+</body>
+</html>
